@@ -1,5 +1,8 @@
 #!/bin/bash
 
+for i in {1..254}; do ping 192.168.$i.1 -c1 -W 0.2 | grep 'packet' | grep -v '100% packet loss' && echo [+] 192.168.$i.1; done
+
+
 ## Treg, bruker 1 sek per IP. Tar ca 4 minutter
 for a in {1..254}; do ip=10.0.1.$a; ping -W1 -4 -s0 -c1 "$ip" >/dev/null 2>&1 && echo "$ip" UP; wait; done
 
