@@ -1,6 +1,5 @@
 # Text
 
-
 Generate log in banner with [figlet](https://www.figlet.org/)
   ```shell
   sudo apt install figlet
@@ -9,13 +8,13 @@ Generate log in banner with [figlet](https://www.figlet.org/)
 Using icons/symbols
   - https://www.w3schools.com/charsets/ref_utf_dingbats.asp
   ```shell
-  printf ☠ | hexdump    #Which outputs:
-  0000000 98e2 00a0     #We want the last bit
+  printf ☠ | hexdump    # Which outputs:
+  0000000 98e2 00a0      # We want the last bit
   0000003
   
   printf ‘\xE2\x98\xA0’ #Add '\x' before each character
   ```
-  
+
 ##### Remove lines/characters/text
 Remove empty lines in text file
 ```shell
@@ -37,7 +36,7 @@ Remove everything before 'conversations' in the link, and everything after '/act
 # https://domain.com/api/v1/conversations/fb797e23-1f12-4d0a-b8a2-8a349b917270/active
 # Result: 'fb797e23-1f12-4d0a-b8a2-8a349b917270' is left
 sed -E 's#.*conversations/##; s#/active##' links.txt > cleaned_links.txt
-``` 
+```
 
 #### Sort and count identical lines (statistics)
 ```shell
@@ -52,3 +51,15 @@ find . -type f -name '*.txt' -print0 | xargs -0 cat > Merged-Everything.txt2   #
 
 wc Merged-Everything.txt2  # is the expected line count reasonable long or are we missing something?
 ```
+
+## Awk
+- https://www.youtube.com/watch?v=SZn2hThwZck
+```shell
+awk '{$1=$1}1'
+Normalizes whitespace on every line
+
+awk 'NF{$1=$1; print}'
+Same cleanup, but also drops empty lines
+```
+
+
