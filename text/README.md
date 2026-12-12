@@ -15,18 +15,23 @@ Using icons/symbols
   printf ‘\xE2\x98\xA0’ #Add '\x' before each character
   ```
 
-##### Remove lines/characters/text
+#### Remove lines/characters/text
 Remove empty lines in text file
 ```shell
 sed -i '/^$/d' fil.txt    # sed = stream editor - EDITS ORIGINAL FILE
-i   edit original file
-^   start of line
-$   end of line
-^$  no characters / empty
-d   delete/remove
+    i   edit original file
+    ^   start of line
+    $   end of line
+    ^$  no characters / empty
+    d   delete/remove
 
+sed '/^$/d' fil.txt                # removes empty lines 
 sed '/^$/d' fil.txt > newfil.txt   # removes empty lines and saves output to new file
-```
+
+sed -i 's/peter/mike/g'     salaries.txt     # replace all instances with 'peter' with new name 'mike'
+sed -i 's/Mike/anonymous/g' diagnostic.txt   # anonymize names from Mike with anonymous
+
+```shell
 Remove everything after character `@` with
   ```shell
   echo "username@mail.com" | awk -F "@" '{print $1}'
