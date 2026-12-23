@@ -65,6 +65,12 @@ Normalizes whitespace on every line
 
 awk 'NF{$1=$1; print}'
 Same cleanup, but also drops empty lines
+
+cat <file> | awk '{print $7}'  # print field number 7
+
+#Filtrer bort rader der felt 2 er DROP, hent IP-ene fra felt 4 og 5, og sorter dem unikt:
+awk '$2 != "DROP" {print $4; print $5}' loggfil.txt | sort -u
+
 ```
 
 
